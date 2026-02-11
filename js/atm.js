@@ -1,89 +1,94 @@
-
-
-let user = "Funval";
-let password = "Progra123";
-let tries = 3;
 let saldo = 1000;
+let intentos = 0;
+let accesoConcedido = false;
 
-do {
-    let userGuest = prompt ("Ingrese su usuario: ");
-    let passwordGuest = prompt ("Ingrese su contraseña: ");
+//LOGIN CON 3 INTENTOS
+while (intentos < 3 && !accesoConcedido) {
 
-    if (userGuest === user && passwordGuest=== password) {
-        let continueManu = true
-        do{
-            let menuOption = prompt(`
-                Selecciones una opcion:
-                1- Retiro
-                2- Deposito
-                3- Ver Saldo
-                4- Salir
-                `)
+  let nombre = prompt("Ingrese su usuario:");
+  let password = prompt("Ingrese su contraseña:");
 
-            switch (menuOption) {
-                case "1":
-                    let withdrawal = parseFloat(prompt("Ingrese el monto a retirar"))  
-                    balance = balance - withdrawal
-                    break;
-                case "2":
-                    let deposit = parseFloat(prompt("Ingrese el monto a depositar"))
-                default:
+  if (nombre === "Funval" && password === "Progra123") {
+    accesoConcedido = true;
+    alert("Bienvenido al sistema señor: " + nombre);
 
-                    break;
-            }
-        }
-    }
-} while (continueMenu);
+  } else {
+    intentos++;
+    alert("Usuario o contraseña incorrectos");
+  }
+}
 
-/* let user = "Funval"
-let password = "Progra123"
-let tries = 3
-let balance = 1000
-do {
-    let userGuest = prompt(" Ingrese su usuario: ")
-    let passwordGuest = prompt(" Ingrese su contraseña: ")
-    if (userGuest === user && passwordGuest === password) {
-        let continueMenu = true
-        do {
-            let menuOption = prompt(`
-                Seleccione una opción:
-                1- Retiro
-                2- Deposito
-                3- Ver Saldo
-                4- Salir
-                `)
-            switch (menuOption) {
-                case "1":
-                    let withdrawal = parseFloat(prompt("Ingrese el monto a retirar:"))
-                    if (withdrawal < balance) {
-                        balance = balance - withdrawal
-                    } else {
-                        alert("No tienes Saldo suficiente para esta operación")
-                    }
-                    break;
-                case "2":
-                    let deposit = parseFloat(prompt("Ingrese el monto a depositar:"))
-                    balance = balance + deposit
-                    break;
-                case "3":
-                    alert("Tu saldo es: " + balance)
-                    break;
-                case "4":
-                    alert("Gracias por usar nuestro servicio")
-                    continueMenu = false
-                    break;
-            
-                default:
-                    alert("Ingrese una opcion valida")
-                    break;
-            }
-        } while (continueMenu);
+// Si falló 3 veces
+if (!accesoConcedido) {
+  alert("Usuario bloqueado por 3 intentos fallidos");
+} else {
+
+  // Función retirar
+  function retirarDinero() {
+    let monto = Number(prompt("Ingrese monto a retirar:"));
+
+    if (isNaN(monto)) {
+      alert("Debe ingresar un número válido");
+
+    } else if (monto <= 0) {
+      alert("El monto debe ser mayor a 0");
+
+    } else if (monto > saldo) {
+      alert("El monto requerido supera el saldo en su cuenta");
+
     } else {
-        alert("Datos incorrectos, intente nuevamente")
-        tries--
+      saldo -= monto;
+      alert("Retiro exitoso de " + monto);
     }
-    
-} while (tries > 0);
-if (tries===0) {
-    alert("Exedió el número de intentos permitidos. Comuniquese con su banco")
-} */
+  }
+
+  // Función depositar
+  function depositarDinero() {
+    let monto = Number(prompt("Ingrese monto a depositar:"));
+
+    if (monto <= 0) {
+      alert("El monto debe ser mayor a 0");
+    } else {
+      saldo += monto;
+      alert("Depósito exitoso");
+    }
+  }
+
+  // Función ver saldo
+  function verSaldo() {
+    alert("Saldo actual: $" + saldo);
+    prompt("Presione Enter para continuar...");
+  }
+
+  // Función mostrar menú
+  function mostrarMenu() {
+    return Number(prompt(`
+      1 - Retirar
+      2 - Depositar
+      3 - Ver saldo
+      4 - Salir
+    `));
+  }
+
+  // MENÚ PRINCIPAL
+  for (;;) {
+    let opcion = mostrarMenu();
+
+    if (opcion === 1) {
+      retirarDinero();
+
+    } else if (opcion === 2) {
+      depositarDinero();
+
+    } else if (opcion === 3) {
+      verSaldo();
+
+    } else if (opcion === 4) {
+      alert("Gracias por usar el sistema");
+      break;
+
+    } else {
+      alert("Opción inválida");
+    }
+  }
+}
