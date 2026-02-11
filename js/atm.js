@@ -25,7 +25,7 @@ if (!accesoConcedido) {
 
   // Función retirar
   function retirarDinero() {
-    let monto = Number(prompt("Ingrese monto a retirar:"));
+    let monto = parseFloat(prompt("Ingrese monto a retirar:"));
 
     if (isNaN(monto)) {
       alert("Debe ingresar un número válido");
@@ -44,7 +44,7 @@ if (!accesoConcedido) {
 
   // Función depositar
   function depositarDinero() {
-    let monto = Number(prompt("Ingrese monto a depositar:"));
+    let monto = parseFloat(prompt("Ingrese monto a depositar:"));
 
     if (monto <= 0) {
       alert("El monto debe ser mayor a 0");
@@ -62,7 +62,7 @@ if (!accesoConcedido) {
 
   // Función mostrar menú
   function mostrarMenu() {
-    return Number(prompt(`
+    return parseFloat(prompt(`
       1 - Retirar
       2 - Depositar
       3 - Ver saldo
